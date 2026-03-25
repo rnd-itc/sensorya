@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>جذور — تثبيت حسّي للعائلة في حالات الطوارئ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-y:scroll;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;direction:rtl;color:#E8E0D4;background:#1A1814;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(180,160,120,0.25);border-radius:4px}
+:root{--earth:#2A2418;--bark:#3D3428;--moss:#4A6B3A;--moss-soft:#7BA05A;--leaf:#8FB86A;--gold:#C8A84E;--gold-soft:#E8D48A;--amber:#D4915A;--sky-night:#1E2A3C;--star:#F0E8C8;--root:#6B5A40;--water:#5A8FA0;--water-soft:#8CC0D0;--rose:#C47A6A;--rose-soft:#E8B0A0;--sand:#E8E0D4;--sand-soft:#F5F0E8;--serif:'Noto Serif',serif;--sans:'Cairo',sans-serif;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes twinkle{0%,100%{opacity:0.3}50%{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pop{0%{transform:scale(0.5);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.app{max-width:640px;margin:0 auto;position:relative;z-index:1}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:var(--star);border-radius:50%;animation:twinkle var(--dur) ease-in-out infinite;opacity:0.3}
+.hero{padding:44px 24px 28px;text-align:center;position:relative;z-index:1}
+.hero-tree{font-size:56px;display:inline-block;animation:sway 4s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(143,184,106,0.3))}
+.hero h1{font-family:var(--sans);font-size:32px;font-weight:700;color:var(--sand);margin:10px 0 6px;line-height:1.3}
+.hero h1 span{color:var(--leaf)}
+.hero p{color:var(--root);font-size:14px;line-height:1.8;max-width:340px;margin:0 auto}
+.tree-progress{margin:0 auto 24px;width:200px;height:200px;position:relative;display:flex;align-items:center;justify-content:center;}
+.tree-ring{position:absolute;border-radius:50%;border:2px solid;transition:all 0.8s cubic-bezier(0.4,0,0.2,1);}
+.tree-ring.r1{width:200px;height:200px;border-color:rgba(143,184,106,0.08)}
+.tree-ring.r2{width:160px;height:160px;border-color:rgba(143,184,106,0.12)}
+.tree-ring.r3{width:120px;height:120px;border-color:rgba(143,184,106,0.18)}
+.tree-ring.r4{width:80px;height:80px;border-color:rgba(143,184,106,0.25)}
+.tree-ring.lit{border-color:var(--leaf);box-shadow:0 0 20px rgba(143,184,106,0.2)}
+.tree-center{position:relative;z-index:2;font-size:44px;animation:breathe 4s ease-in-out infinite;}
+.tree-score{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--moss-soft);font-weight:600;white-space:nowrap;}
+.senses{display:flex;gap:8px;padding:0 16px;justify-content:center;margin-bottom:20px;flex-wrap:wrap;}
+.sense-btn{width:62px;height:62px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;border:2px solid;cursor:pointer;transition:all 0.3s;outline:none;background:transparent;-webkit-tap-highlight-color:transparent;position:relative;}
+.sense-btn .s-label{font-size:8px;font-weight:700;margin-top:2px;font-family:var(--sans)}
+.sense-btn:active{transform:scale(0.9)}
+.sense-btn.active{transform:scale(1.1)}
+.sense-btn.done::after{content:'✓';position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:var(--leaf);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;animation:pop 0.4s ease;}
+.s-see{border-color:rgba(200,168,78,0.3);color:var(--gold)}
+.s-see.active{border-color:var(--gold);background:rgba(200,168,78,0.1);box-shadow:0 0 20px rgba(200,168,78,0.2)}
+.s-hear{border-color:rgba(90,143,160,0.3);color:var(--water)}
+.s-hear.active{border-color:var(--water);background:rgba(90,143,160,0.1);box-shadow:0 0 20px rgba(90,143,160,0.2)}
+.s-touch{border-color:rgba(212,145,90,0.3);color:var(--amber)}
+.s-touch.active{border-color:var(--amber);background:rgba(212,145,90,0.1);box-shadow:0 0 20px rgba(212,145,90,0.2)}
+.s-smell{border-color:rgba(143,184,106,0.3);color:var(--leaf)}
+.s-smell.active{border-color:var(--leaf);background:rgba(143,184,106,0.1);box-shadow:0 0 20px rgba(143,184,106,0.2)}
+.s-taste{border-color:rgba(196,122,106,0.3);color:var(--rose)}
+.s-taste.active{border-color:var(--rose);background:rgba(196,122,106,0.1);box-shadow:0 0 20px rgba(196,122,106,0.2)}
+.game-area{padding:0 16px;margin-bottom:20px}
+.game-card{background:var(--bark);border-radius:24px;padding:28px 22px;border:1px solid rgba(180,160,120,0.08);box-shadow:0 4px 24px rgba(0,0,0,0.2);position:relative;overflow:hidden;animation:slideUp 0.4s ease;}
+.game-header{text-align:center;margin-bottom:20px}
+.game-header .g-emoji{font-size:40px;margin-bottom:8px;display:inline-block}
+.game-header h2{font-family:var(--sans);font-size:22px;font-weight:700;margin-bottom:4px}
+.game-header p{font-size:13px;color:var(--root);line-height:1.6}
+.game-header .g-count{font-size:12px;color:var(--moss-soft);font-weight:600;margin-top:6px}
+.items-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.item-btn{padding:12px 18px;border-radius:14px;font-size:14px;font-family:var(--sans);cursor:pointer;border:1.5px solid;background:transparent;transition:all 0.3s;outline:none;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:8px;}
+.item-btn:active{transform:scale(0.95)}
+.item-btn.found{opacity:0.4;text-decoration:line-through;transform:scale(0.9)}
+.item-btn .item-emoji{font-size:20px}
+.challenge{background:rgba(255,255,255,0.03);border-radius:16px;padding:18px;margin:14px 0;border:1px dashed rgba(180,160,120,0.1);text-align:center;}
+.challenge h3{font-family:var(--sans);font-size:16px;margin-bottom:8px}
+.challenge p{font-size:13px;color:var(--root);line-height:1.7}
+.completion{text-align:center;padding:24px;animation:pop 0.5s ease;}
+.completion .c-emoji{font-size:48px;margin-bottom:12px;display:inline-block;animation:float 3s ease-in-out infinite}
+.completion h3{font-family:var(--sans);font-size:20px;color:var(--leaf);margin-bottom:8px}
+.completion p{font-size:13px;color:var(--root);line-height:1.7}
+.next-btn{display:block;width:100%;margin-top:20px;padding:14px;background:linear-gradient(135deg,var(--moss),var(--moss-soft));border:none;border-radius:14px;color:#fff;font-size:15px;font-family:var(--sans);font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(74,107,58,0.3);transition:all 0.2s;outline:none;}
+.next-btn:active{transform:scale(0.97)}
+.quick-section{margin:0 16px 20px;padding:22px 18px;background:var(--bark);border-radius:20px;border:1px solid rgba(180,160,120,0.06)}
+.quick-title{font-family:var(--sans);font-size:17px;color:var(--sand);margin-bottom:14px;text-align:center}
+.quick-items{display:flex;flex-direction:column;gap:10px}
+.quick-item{display:flex;gap:12px;align-items:center;padding:12px 14px;background:rgba(255,255,255,0.02);border-radius:12px;cursor:pointer;transition:all 0.3s;border:1px solid rgba(180,160,120,0.04);-webkit-tap-highlight-color:transparent;}
+.quick-item:active{transform:scale(0.98)}
+.quick-item.checked{background:rgba(143,184,106,0.08);border-color:rgba(143,184,106,0.15)}
+.quick-item .qi-icon{font-size:24px;flex-shrink:0}
+.quick-item .qi-text{font-size:13px;line-height:1.6;flex:1}
+.quick-item .qi-check{font-size:18px;flex-shrink:0;opacity:0.2;transition:all 0.3s}
+.quick-item.checked .qi-check{opacity:1;color:var(--leaf)}
+.footer{padding:20px 16px 32px;text-align:center;border-top:1px solid rgba(180,160,120,0.06);margin-top:16px}
+.footer p{color:var(--root);font-size:11px;line-height:1.8;opacity:0.6}
+.nav{display:flex;gap:7px;padding:16px 16px 0;justify-content:center;flex-wrap:wrap}
+.pill{border-radius:20px;padding:8px 14px;font-size:11px;font-weight:600;font-family:var(--sans);cursor:pointer;outline:none;white-space:nowrap;border:1px solid;transition:all 0.2s;-webkit-tap-highlight-color:transparent}
+.pill:active{transform:scale(0.95)}
+.pill-save{background:rgba(143,184,106,0.08);border-color:rgba(143,184,106,0.2);color:var(--leaf)}
+.pill-share{background:rgba(200,168,78,0.08);border-color:rgba(200,168,78,0.2);color:var(--gold)}
+.pill-reset{background:rgba(196,122,106,0.08);border-color:rgba(196,122,106,0.2);color:var(--rose)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--moss);color:#fff;padding:10px 22px;border-radius:12px;font-size:13px;z-index:2000;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,0.3);font-family:var(--sans);direction:rtl}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:400px){.hero h1{font-size:26px}.sense-btn{width:54px;height:54px;font-size:20px}.game-header h2{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="toast" id="toast"></div>
+<div class="app">
+<header class="hero">
+  <div class="hero-tree">🌳</div>
+  <h1>جذور — <span>تثبيت حسّي</span></h1>
+  <p>لعبة حواس للعائلة في حالات الطوارئ — نشعر، نسمع، نرى، ونتصل من جديد بالهنا والآن</p>
+</header>
+<div class="nav">
+  <button class="pill pill-share" onclick="shareApp()">📲 مشاركة</button>
+  <button class="pill pill-save" onclick="saveToPhone()">💾 حفظ</button>
+  <button class="pill pill-reset" onclick="resetAll()">🔄 بداية جديدة</button>
+</div>
+<div class="tree-progress" id="treeProgress">
+  <div class="tree-ring r1" id="ring1"></div><div class="tree-ring r2" id="ring2"></div><div class="tree-ring r3" id="ring3"></div><div class="tree-ring r4" id="ring4"></div>
+  <div class="tree-center" id="treeCenter">🌱</div>
+  <div class="tree-score" id="treeScore">0 / 5 حواس</div>
+</div>
+<div class="senses" id="senses">
+  <button class="sense-btn s-see" data-sense="see" onclick="selectSense('see')">👁️<span class="s-label">بصر</span></button>
+  <button class="sense-btn s-hear" data-sense="hear" onclick="selectSense('hear')">👂<span class="s-label">سمع</span></button>
+  <button class="sense-btn s-touch" data-sense="touch" onclick="selectSense('touch')">✋<span class="s-label">لمس</span></button>
+  <button class="sense-btn s-smell" data-sense="smell" onclick="selectSense('smell')">👃<span class="s-label">شم</span></button>
+  <button class="sense-btn s-taste" data-sense="taste" onclick="selectSense('taste')">👅<span class="s-label">تذوق</span></button>
+</div>
+<div class="game-area" id="gameArea"></div>
+<div class="quick-section">
+  <div class="quick-title">⚡ تثبيت سريع — 30 ثانية</div>
+  <div class="quick-items" id="quickItems"></div>
+</div>
+<footer class="footer">
+  <p>أداة داعمة — ليست بديلاً عن العلاج المهني<br>في حالات الضائقة: خط الطوارئ النفسي</p>
+</footer>
+</div>
+<script>
+var SENSES={
+see:{icon:"👁️",name:"البصر",color:"var(--gold)",colorHex:"#C8A84E",bgCard:"rgba(200,168,78,0.03)",borderCard:"rgba(200,168,78,0.1)",title:"5 أشياء أراها",desc:"انظروا حولكم وجدوا 5 أشياء ترونها الآن",count:5,
+items:["شيء بلون أزرق","شيء دائري","شيء صغير جدًا","شيء يحمل شيئًا آخر","شيء مصنوع من خشب أو ورق"],
+challenge:"🎯 تحدي: كل واحد يشير إلى شيء مختلف — بدون تكرار ما قاله أحد!",
+kidTip:"🧸 للأطفال: 'هيا نلعب محققين — جد/ي شيئًا أزرق في الغرفة!'"},
+hear:{icon:"👂",name:"السمع",color:"var(--water)",colorHex:"#5A8FA0",bgCard:"rgba(90,143,160,0.03)",borderCard:"rgba(90,143,160,0.1)",title:"4 أشياء أسمعها",desc:"أغمضوا عيونكم لحظة — وجدوا 4 أصوات تسمعونها",count:4,
+items:["صوت من الداخل (مكيف، ثلاجة، ساعة)","صوت من الخارج","تنفس شخص ما","صوت تصنعونه بأنفسكم"],
+challenge:"🎵 تحدي: صمت 20 ثانية — كل واحد يحكي بعدها صوتًا واحدًا سمعه. من سمع الأكثر؟",
+kidTip:"🎶 للأطفال: 'هيا نلعب — أنا أصنع صوتًا وأنت تخمن من أين!'"},
+touch:{icon:"✋",name:"اللمس",color:"var(--amber)",colorHex:"#D4915A",bgCard:"rgba(212,145,90,0.03)",borderCard:"rgba(212,145,90,0.1)",title:"3 أشياء أشعر بها باللمس",desc:"المسوا 3 أشياء مختلفة — وصفوا الملمس",count:3,
+items:["شيء ناعم","شيء طري","شيء بارد أو دافئ"],
+challenge:"🤲 تحدي: كل واحد يحضر غرضًا — الباقون يغمضون عيونهم ويخمنون ما هو فقط من اللمس!",
+kidTip:"🧸 للأطفال: 'ضع/ي يديك على الأرض — ماذا تشعر/ين؟ دافئ؟ بارد؟ ناعم؟'"},
+smell:{icon:"👃",name:"الشم",color:"var(--leaf)",colorHex:"#8FB86A",bgCard:"rgba(143,184,106,0.03)",borderCard:"rgba(143,184,106,0.1)",title:"شيئان أشمّهما",desc:"انتبهوا — ماذا تشمون الآن؟",count:2,
+items:["رائحة من الغرفة (قماش، غبار، طعام)","رائحة من الجسم (يدين، شعر، ملابس)"],
+challenge:"👃 تحدي: شمّوا كف اليد — ماذا تشمون؟ كل واحد يصف بكلمتين",
+kidTip:"🌸 للأطفال: 'هيا نشم البطانية — ماذا تشم؟ بمن تذكّرك؟'"},
+taste:{icon:"👅",name:"التذوق",color:"var(--rose)",colorHex:"#C47A6A",bgCard:"rgba(196,122,106,0.03)",borderCard:"rgba(196,122,106,0.1)",title:"شيء واحد أتذوقه",desc:"انتبهوا للطعم في الفم الآن — أو تذوقوا شيئًا صغيرًا",count:1,
+items:["طعم في الفم — ماذا تشعرون الآن؟"],
+challenge:"😋 تحدي: كل واحد يأخذ رشفة ماء ويصف: دافئ؟ بارد؟ ما الطعم؟",
+kidTip:"🍬 للأطفال: 'هيا نتذوق ماء — حلو؟ حامض؟ بارد؟ دافئ؟'"}
+};
+var QUICK_GROUND=[
+{icon:"👣",text:"اشعروا بالقدمين على الأرض — اضغطوا بقوة وعدّوا حتى 5"},
+{icon:"🤲",text:"اضغطوا كفّي اليدين على بعضهما — بقوة، 10 ثوانٍ"},
+{icon:"👁️",text:"جدوا 3 ألوان مختلفة حولكم — صفوها في القلب"},
+{icon:"🫁",text:"نفس عميق واحد — شهيق 4، توقف 2، زفير 6"},
+{icon:"🧊",text:"المسوا شيئًا باردًا أو دافئًا — انتبهوا للإحساس"},
+{icon:"🔢",text:"عدّوا عكسيًا من 10 ببطء — مع كل زفير رقم"}
+];
+var activeSense=null;var completed=new Set();var foundItems={};var quickChecked=new Set();
+(function(){var starsEl=document.getElementById('stars');for(var i=0;i<40;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--dur',(2+Math.random()*4)+'s');s.style.animationDelay=Math.random()*3+'s';starsEl.appendChild(s);}renderQuick();renderWelcome();})();
+function selectSense(sense){activeSense=sense;document.querySelectorAll('.sense-btn').forEach(function(b){b.classList.remove('active')});document.querySelector('[data-sense="'+sense+'"]').classList.add('active');renderGame(sense);}
+function renderWelcome(){var html='<div class="game-card" style="text-align:center;border-color:rgba(143,184,106,0.1)">';html+='<div class="game-header"><div class="g-emoji" style="animation:float 3s ease-in-out infinite">🌿</div>';html+='<h2 style="color:var(--leaf)">هيا نبدأ</h2>';html+='<p>اختاروا حاسة أعلاه — والعبوا لعبة التثبيت</p>';html+='<p style="margin-top:12px;font-size:12px">كل حاسة تُكملونها ← الجذور تنمو ← الشجرة تكبر 🌳</p></div>';html+='<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px">';html+='<div style="padding:8px 14px;border-radius:10px;background:rgba(200,168,78,0.08);font-size:12px;color:var(--gold)">👁️ 5 أشياء نراها</div>';html+='<div style="padding:8px 14px;border-radius:10px;background:rgba(90,143,160,0.08);font-size:12px;color:var(--water)">👂 4 أشياء نسمعها</div>';html+='<div style="padding:8px 14px;border-radius:10px;background:rgba(212,145,90,0.08);font-size:12px;color:var(--amber)">✋ 3 أشياء نلمسها</div>';html+='<div style="padding:8px 14px;border-radius:10px;background:rgba(143,184,106,0.08);font-size:12px;color:var(--leaf)">👃 شيئان نشمّهما</div>';html+='<div style="padding:8px 14px;border-radius:10px;background:rgba(196,122,106,0.08);font-size:12px;color:var(--rose)">👅 شيء 1 نتذوقه</div>';html+='</div></div>';document.getElementById('gameArea').innerHTML=html;}
+function renderGame(sense){var s=SENSES[sense];if(completed.has(sense)){renderComplete(sense);return}if(!foundItems[sense])foundItems[sense]=new Set();var html='<div class="game-card" style="background:'+s.bgCard+';border-color:'+s.borderCard+'">';html+='<div style="position:absolute;top:0;left:0;right:0;height:4px;border-radius:24px 24px 0 0;background:'+s.color+'"></div>';html+='<div class="game-header"><div class="g-emoji">'+s.icon+'</div><h2 style="color:'+s.color+'">'+s.title+'</h2><p>'+s.desc+'</p><div class="g-count">وُجدت: '+foundItems[sense].size+' / '+s.count+'</div></div>';html+='<div class="items-grid">';s.items.forEach(function(item,i){var isFound=foundItems[sense].has(i);html+='<button class="item-btn'+(isFound?' found':'')+'" style="border-color:'+s.color+';color:'+s.color+'" onclick="findItem(\''+sense+'\','+i+')"><span class="item-emoji">'+(isFound?'✅':'🔍')+'</span><span>'+item+'</span></button>';});html+='</div>';html+='<div class="challenge" style="border-color:'+s.borderCard+'"><h3 style="color:'+s.color+'">'+s.challenge+'</h3><p style="margin-top:8px">'+s.kidTip+'</p></div></div>';document.getElementById('gameArea').innerHTML=html;document.getElementById('gameArea').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function findItem(sense,idx){if(completed.has(sense))return;if(!foundItems[sense])foundItems[sense]=new Set();if(foundItems[sense].has(idx)){foundItems[sense].delete(idx)}else{foundItems[sense].add(idx);toast(SENSES[sense].icon+' وجدتم!')}var s=SENSES[sense];if(foundItems[sense].size>=s.count){completed.add(sense);document.querySelector('[data-sense="'+sense+'"]').classList.add('done');updateTree();setTimeout(function(){renderComplete(sense)},300)}else{renderGame(sense)}}
+function renderComplete(sense){var s=SENSES[sense];var html='<div class="game-card" style="background:'+s.bgCard+';border-color:'+s.borderCard+'">';html+='<div style="position:absolute;top:0;left:0;right:0;height:4px;border-radius:24px 24px 0 0;background:'+s.color+'"></div>';html+='<div class="completion"><div class="c-emoji">🌿</div><h3>حاسة '+s.name+' — اكتملت!</h3><p>ممتاز! الجذور نمت. ';if(completed.size<5)html+='بقي '+(5-completed.size)+' حواس للإكمال.';else html+='كل الحواس الخمس اكتملت — شجرتكم تزهر! 🌳';html+='</p></div>';if(completed.size>=5){html+='<div style="text-align:center;padding:16px;font-family:var(--sans);font-size:16px;color:var(--leaf);line-height:1.8">';html+='🌳 الآن أنتم مثبّتون هنا والآن.<br>الأقدام على الأرض، التنفس هادئ، الحواس مفتوحة.<br>أنتم بأمان.';html+='</div>';}html+='</div>';document.getElementById('gameArea').innerHTML=html;}
+function updateTree(){var n=completed.size;var trees=['🌱','🌿','🪴','🌲','🌳'];document.getElementById('treeCenter').textContent=trees[Math.min(n,4)];document.getElementById('treeScore').textContent=n+' / 5 حواس';for(var i=1;i<=4;i++){document.getElementById('ring'+i).classList.toggle('lit',i<=n)}if(n>=5)toast('🌳 كل الحواس اكتملت! الشجرة تزهر!')}
+function renderQuick(){var html='';QUICK_GROUND.forEach(function(q,i){html+='<div class="quick-item'+(quickChecked.has(i)?' checked':'')+'" onclick="toggleQuick('+i+')"><span class="qi-icon">'+q.icon+'</span><span class="qi-text">'+q.text+'</span><span class="qi-check">'+(quickChecked.has(i)?'✅':'⭕')+'</span></div>';});document.getElementById('quickItems').innerHTML=html;}
+function toggleQuick(i){if(quickChecked.has(i))quickChecked.delete(i);else{quickChecked.add(i);toast('✅ خطوة أخرى في التثبيت!')}renderQuick();}
+function resetAll(){completed.clear();foundItems={};quickChecked.clear();activeSense=null;document.querySelectorAll('.sense-btn').forEach(function(b){b.classList.remove('active','done')});updateTree();renderQuick();renderWelcome();toast('🔄 كل شيء يبدأ من جديد!');window.scrollTo({top:0,behavior:'smooth'});}
+function shareApp(){var t='🌳 جذور — تثبيت حسّي للعائلة في حالات الطوارئ\n\nلعبة 5-4-3-2-1:\n👁️ 5 أشياء نراها\n👂 4 أشياء نسمعها\n✋ 3 أشياء نلمسها\n👃 شيئان نشمّهما\n👅 شيء 1 نتذوقه';if(navigator.share){navigator.share({title:'جذور — تثبيت حسّي',text:t}).catch(function(){})}else toast('📋 تم النسخ!')}
+function saveToPhone(){var t='🌳 جذور — تثبيت حسّي للعائلة في حالات الطوارئ\n\nتقنية 5-4-3-2-1 — تثبيت عبر الحواس الخمس\n\n';['see','hear','touch','smell','taste'].forEach(function(k){var s=SENSES[k];t+=s.icon+' '+s.title+'\n'+s.desc+'\n';s.items.forEach(function(item,i){t+='  '+(i+1)+'. '+item+'\n'});t+=s.challenge+'\n'+s.kidTip+'\n\n'});t+='\n⚡ تثبيت سريع — 30 ثانية:\n';QUICK_GROUND.forEach(function(q){t+=q.icon+' '+q.text+'\n'});if(navigator.share){navigator.share({title:'جذور',text:t}).catch(function(){dlFile(t)})}else{dlFile(t)}}
+function dlFile(t){var b=new Blob(['\uFEFF'+t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='جذور_تثبيت_حسي.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);toast('📲 تم الحفظ!')}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2400)}
+</script>
+</body>
+</html>
